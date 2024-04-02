@@ -55,6 +55,11 @@
         </label>
         <InputText id="identifiers" class="col-sm-10" @bind-Value="BookModel.IdentifiersInput" />
     </div>
+    <div>
+        <div>
+            <BarcodeReaderComponent GetValue="((value) => SetIdentifier(value))" />
+        </div>
+    </div>
     <button type="submit" class="btn btn-primary">Save</button>
 </EditForm>
 
@@ -86,6 +91,11 @@
             };
 
         SubmitBook.InvokeAsync(book);
+    }
+
+    private void SetIdentifier(string identifier)
+    {
+        BookModel.IdentifiersInput = string.IsNullOrEmpty(BookModel.IdentifiersInput) ? identifier : $":{identifier}";
     }
 
     private BookIdentifier ParseBookIdentifier(string identifierInput)

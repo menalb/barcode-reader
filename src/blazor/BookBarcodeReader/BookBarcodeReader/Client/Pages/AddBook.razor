@@ -24,7 +24,7 @@
             {
                 <button type="button"
                         class="btn btn-light"
-                        @onclick="()=> { _addNew = !_addNew; }">
+                        @onclick="ShowAddNew">
                     @AddNewButtonLabel()
                 </button>
             }
@@ -93,6 +93,15 @@
         _addNew = true;
     }
 
+    private void ShowAddNew()
+    {
+        _addNew = !_addNew;
+        if (_addNew)
+        {
+            _currentSelected = new();
+        }
+    }
+
     private string AddNewButtonLabel() => _addNew ? "Cancel" : "Add New";
 
     private async Task storeNewBook(StoreNewBookRequest bookToStore)
@@ -108,9 +117,9 @@
         if (response.IsSuccessStatusCode)
         {
             var options = new JsonSerializerOptions
-            {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-            };
+                {
+                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                };
 
             var book = JsonSerializer.Deserialize<BookBarcodeReader.Shared.Book.BookEntity>
                 (await response.Content.ReadAsStringAsync(), options);

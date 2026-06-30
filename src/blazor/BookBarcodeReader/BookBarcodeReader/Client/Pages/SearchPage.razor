@@ -1,0 +1,70 @@
+﻿@inject HttpClient Http
+@page "/search"
+@using BookBarcodeReader.Shared
+<h3>Search</h3>
+
+<section>
+    <div>
+        <InputText ValueChanged="OnChanged" ValueExpression="()=>SearchText" Value="@SearchText" />
+        <button @onclick="@Search" @onchange="Search" type="submit" class="btn-link btn-primary">Search</button>
+    </div>
+</section>
+@if (Loading)
+{
+    <div>
+        Searching ...
+    </div>
+}
+else
+{
+    foreach (var book in Result)
+    {
+        <div>
+            Title: @book.Title
+        </div>
+        @if (!string.IsNullOrEmpty(book.SubTitle))
+        {
+            <div>
+                Subtitle: @book.SubTitle
+            </div>
+        }
+        <div>
+            @if (book.Authors.Length > 1)
+            {
+                <span>Author:</span> @book.Authors.First()
+            }
+            else
+            {
+                <span>Authors:</span> @(string.Join(',', book.Authors))
+            }
+        </div>
+        <div>
+            Description: @book.Description
+        </div>
+        <hr />
+    }
+}
+@code {
+    private string SearchText = "";
+    private bool Loading = false;
+    private IEnumerable<SeamnticSearchResult> Result = new List<SeamnticSearchResult>();
+
+    private async Task OnChanged(string text)
+    {
+        SearchText = text;
+        if (text.Length > 2)
+        {
+            await Search();
+        }
+    }
+
+    private async Task Search()
+    {
+        if (!string.IsNullOrEmpty(SearchText))
+        {
+            Loading = true;
+            Result = await Http.GetFromJsonAsync<IEnumerable<SeamnticSearchResult>>($"semanticsearch?query={SearchText}") ?? new List<SeamnticSearchResult>();
+            Loading = false;
+        }
+    }
+}

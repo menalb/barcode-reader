@@ -33,7 +33,7 @@ async Task CheckQuery(IMongoCollection<BookVector> booksVectorsCollection)
     });
 }
 
-var conn = new MongoClient("mongodb+srv://menalb:YynpogLe6gdra36V@cluster0.kntfciy.mongodb.net/?retryWrites=true&w=majority");
+var conn = new MongoClient("");
 var booksCollection = conn.GetDatabase("BooksDb").GetCollection<BookBarcodeReader.Shared.Book.BookEntity>("books");
 
 var booksVectorsCollection = conn.GetDatabase("BooksDb").GetCollection<BookVector>("books-vector");

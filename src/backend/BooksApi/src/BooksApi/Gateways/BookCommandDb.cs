@@ -1,0 +1,44 @@
+using BooksApi.Infrastructure;
+using BooksApi.Models.Book;
+using BooksApi.Services;
+using MongoDB.Driver;
+
+namespace BooksApi.Gateways;
+
+public class BookCommandDb(IMongoClient mongoClient, DbSettings dbSettings) : IBookCommand
+{
+    private readonly IMongoCollection<BookEntity> _books =
+        mongoClient.GetDatabase(dbSettings.DatabaseName)
+                   .GetCollection<BookEntity>(dbSettings.CollectionName);
+
+    public async Task<BookEntity> StoreBook(StoreNewBookRequest request)
+    {
+        var book = MapRequest(request);
+        await _books.InsertOneAsync(book);
+        return book;
+    }
+
+    public async Task<BookEntity> UpdateBook(UpdateBookRequest request)
+    {
+        var book = MapRequest(request);
+        book.Id = request.Id;
+        await _books.ReplaceOneAsync(f => f.Id == book.Id, book);
+        return book;
+    }
+
+    private static BookEntity MapRequest(BookBaseEntity request) => new()
+    {
+        Title = request.Title,
+        SubTitle = request.SubTitle,
+        Description = request.Description,
+        Identifiers = request.Identifiers,
+        Images = request.Images,
+        Language = request.Language,
+        Link = request.Link,
+        PublishedDate = request.PublishedDate,
+        ISBN = request.ISBN,
+        Authors = request.Authors,
+        Categories = request.Categories,
+        Publisher = request.Publisher,
+    };
+}

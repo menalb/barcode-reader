@@ -26,7 +26,7 @@ public class SemanticSearchController(DbSettings dbSettings) : ControllerBase
         var target = embedder.Embed(query);
         var options = new VectorSearchOptions<BookVector>()
         {
-            IndexName = "vector_index",
+            IndexName = "books_vector_index",
             NumberOfCandidates = 150
         };
 
@@ -35,7 +35,7 @@ public class SemanticSearchController(DbSettings dbSettings) : ControllerBase
         {
             Id = f.Id,
             Description = f.Description,
-            Title   = f.Title,
+            Title = f.Title,
             SubTitle = f.SubTitle,
             Authors = f.Authors
         })).ToListAsync();

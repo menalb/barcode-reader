@@ -10,9 +10,10 @@ namespace BooksApi.Endpoints.SemanticSearch;
 public class SemanticSearchRequest
 {
     public string Query { get; set; } = string.Empty;
+    public int Limit { get; set; } = 10;
 }
 
-public class SemanticSearchEndpoint(IMongoClient mongoClient, DbSettings dbSettings)
+public class SemanticSearchEndpoint(IMongoClient mongoClient, DbSettings dbSettings, LocalEmbedder embedder)
     : Endpoint<SemanticSearchRequest>
 {
     public override void Configure()
@@ -28,7 +29,6 @@ public class SemanticSearchEndpoint(IMongoClient mongoClient, DbSettings dbSetti
             .GetDatabase(dbSettings.DatabaseName)
             .GetCollection<BookVector>("books-vector");
 
-        using var embedder = new LocalEmbedder();
         var target = embedder.Embed(req.Query);
         var options = new VectorSearchOptions<BookVector>
         {
@@ -38,7 +38,7 @@ public class SemanticSearchEndpoint(IMongoClient mongoClient, DbSettings dbSetti
 
         var results = await collection
             .Aggregate()
-            .VectorSearch(m => m.Embeddings, target.Values, 5, options)
+            .VectorSearch(m => m.Embeddings, target.Values, req.Limit, options)
             .Project(Builders<BookVector>.Projection.Expression(f => new SemanticSearchResult
             {
                 Id = f.Id,

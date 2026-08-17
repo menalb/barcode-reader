@@ -2,6 +2,7 @@ using Bogus;
 using BooksApi.Models.Book;
 using BooksApi.Services;
 using BooksApi.Tests.Fakes;
+using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
 namespace BooksApi.Tests;
@@ -15,7 +16,7 @@ public class BookServiceUpdateTests
 
     public BookServiceUpdateTests()
     {
-        _service = new BookService(_query, _command, _embeddings);
+        _service = new BookService(_query, _command, _embeddings, NullLogger<BookService>.Instance);
     }
 
     [Fact]

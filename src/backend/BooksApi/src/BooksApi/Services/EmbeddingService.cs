@@ -12,15 +12,13 @@ public interface IEmbeddingService
     Task DeleteAsync(string bookId, CancellationToken ct = default);
 }
 
-public class EmbeddingService(IMongoClient mongoClient, DbSettings dbSettings) : IEmbeddingService
+public class EmbeddingService(IMongoClient mongoClient, DbSettings dbSettings, LocalEmbedder embedder) : IEmbeddingService
 {
     private const string VectorCollection = "books-vector";
 
     public async Task UpsertAsync(BookEntity book, CancellationToken ct = default)
     {
         var input = BuildInput(book);
-
-        using var embedder = new LocalEmbedder();
         var vector = embedder.Embed(input).Values.ToArray();
 
         var authors = book.Authors?.Select(a => a.Name).ToArray() ?? [];

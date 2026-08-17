@@ -11,8 +11,12 @@ public class BookQueryDb(IMongoClient mongoClient, DbSettings dbSettings) : IBoo
         mongoClient.GetDatabase(dbSettings.DatabaseName)
                    .GetCollection<BookEntity>(dbSettings.CollectionName);
 
-    public async Task<IEnumerable<BookEntity>> GetAll() =>
-        await _books.Find(Builders<BookEntity>.Filter.Empty).SortBy(b => b.Title).ToListAsync();
+    public async Task<IEnumerable<BookEntity>> GetAll(int page = 1, int pageSize = 20) =>
+        await _books.Find(Builders<BookEntity>.Filter.Empty)
+            .SortBy(b => b.Title)
+            .Skip((page - 1) * pageSize)
+            .Limit(pageSize)
+            .ToListAsync();
 
     public async Task<BookEntity?> GetById(string id) =>
         await _books.Find(b => b.Id == id).SingleOrDefaultAsync();

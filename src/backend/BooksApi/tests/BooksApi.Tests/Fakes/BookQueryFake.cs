@@ -9,8 +9,8 @@ public class BookQueryFake : IBookQuery
 
     public void Add(BookEntity book) => _books.Add(book);
 
-    public Task<IEnumerable<BookEntity>> GetAll() =>
-        Task.FromResult<IEnumerable<BookEntity>>(_books);
+    public Task<IEnumerable<BookEntity>> GetAll(int page = 1, int pageSize = 20) =>
+        Task.FromResult<IEnumerable<BookEntity>>(_books.Skip((page - 1) * pageSize).Take(pageSize));
 
     public Task<IEnumerable<BookEntity>> GetByTitle(string title) =>
         Task.FromResult(_books.Where(b => b.Title.Equals(title, StringComparison.OrdinalIgnoreCase)));

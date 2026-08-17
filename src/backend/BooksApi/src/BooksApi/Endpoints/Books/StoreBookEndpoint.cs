@@ -15,7 +15,7 @@ public class StoreBookEndpoint(BookService service) : Endpoint<StoreNewBookReque
 
     public override async Task HandleAsync(StoreNewBookRequest req, CancellationToken ct)
     {
-        var result = await service.Store(req);
+        var result = await service.Store(req, ct);
 
         switch (result)
         {

@@ -28,7 +28,7 @@ public class UpdateBookEndpoint(BookService service, IBookQuery query) : Endpoin
             return;
         }
 
-        await service.Update(req);
+        await service.Update(req, ct);
         await HttpContext.Response.SendNoContentAsync(ct);
     }
 }

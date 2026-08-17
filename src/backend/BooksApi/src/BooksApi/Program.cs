@@ -31,6 +31,7 @@ builder.Services.AddHttpClient("GoogleBooks", (sp, client) =>
 
 builder.Services.AddScoped<IBookQuery, BookQueryDb>();
 builder.Services.AddScoped<IBookCommand, BookCommandDb>();
+builder.Services.AddScoped<IEmbeddingService, EmbeddingService>();
 builder.Services.AddScoped<BookService>();
 
 builder.Services.AddFastEndpoints();

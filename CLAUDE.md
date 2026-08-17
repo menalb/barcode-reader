@@ -10,40 +10,52 @@ A book cataloguing app that scans barcodes (ISBN) to look up book metadata via t
 
 ```
 src/
-  blazor/BookBarcodeReader/   # Main solution (active)
+  blazor/BookBarcodeReader/   # Original solution (Blazor WASM + hosted API)
     BookBarcodeReader/
       Server/                 # ASP.NET Core 8 Web API + Blazor WASM host
       Client/                 # Blazor WebAssembly frontend
       Shared/                 # Shared models (DTOs, entities)
     BookBarcodeReader.Server.Tests/  # xUnit tests (Bogus for fakes)
-    Embeddings.CA/            # CLI tool: generates vector embeddings → MongoDB
+    Embeddings.CA/            # One-shot CLI: bulk-generates vector embeddings → MongoDB
+  backend/BooksApi/           # New standalone Lambda API (active development)
+    src/BooksApi/             # ASP.NET Core 10 + FastEndpoints, targets AWS Lambda
+  backend/BooksList/          # Legacy Lambda project (single GET /books endpoint, .NET 6)
   app/reader-app/             # Older React/TypeScript frontend (largely superseded)
 ```
 
 ## Commands
 
-### Blazor / .NET
+### BooksApi (new Lambda API — primary target)
+
+Working directory: `src/backend/BooksApi`
+
+```bash
+dotnet build BooksApi.sln
+dotnet run --project src/BooksApi    # Swagger UI at http://localhost:{port}/swagger
+dotnet lambda package                # Build Lambda zip (requires: dotnet tool install -g Amazon.Lambda.Tools)
+```
+
+Secrets for local dev (never in appsettings):
+
+```bash
+cd src/BooksApi
+dotnet user-secrets set "DbSettings:ConnectionString" "mongodb+srv://..."
+dotnet user-secrets set "GoogleAPI:ApiKey" "AIza..."
+```
+
+User Secrets ID: `5ae206cb-2829-483e-8051-e5ddb3b75531`
+
+### Blazor solution (legacy, not under active development)
 
 Working directory: `src/blazor/BookBarcodeReader`
 
 ```bash
-# Build the solution
 dotnet build BookBarcodeReader.sln
-
-# Run the server (serves Blazor WASM client + API)
 dotnet run --project BookBarcodeReader/Server/BookBarcodeReader.Server.csproj
-
-# Run all tests
 dotnet test BookBarcodeReader.sln
-
-# Run a single test
-dotnet test --filter "FullyQualifiedName~<TestMethodName>"
-
-# Run embedding generation tool (one-shot CLI, requires MongoDB connection)
-dotnet run --project Embeddings.CA/Embeddings.CA.csproj
+dotnet test --filter "FullyQualifiedName~<TestMethodName>"   # single test
+dotnet run --project Embeddings.CA/Embeddings.CA.csproj      # bulk embed all books
 ```
-
-Swagger UI is available at `/swagger` in development mode.
 
 ### React app
 
@@ -51,8 +63,7 @@ Working directory: `src/app/reader-app`
 
 ```bash
 yarn start    # dev server on localhost:3000
-yarn test     # runs Jest in watch mode
-yarn build    # production build
+yarn test     # Jest watch mode
 ```
 
 ## Architecture

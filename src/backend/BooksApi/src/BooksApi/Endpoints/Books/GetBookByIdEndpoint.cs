@@ -23,7 +23,8 @@ public class GetBookByIdEndpoint(IBookQuery query) : Endpoint<GetBookByIdRequest
         var book = await query.GetById(req.Id);
         if (book is null)
         {
-            await HttpContext.Response.SendNotFoundAsync(ct);
+            await HttpContext.Response.SendProblemAsync(
+                404, "Not Found", $"Book '{req.Id}' was not found.", ct);
             return;
         }
         await HttpContext.Response.SendOkAsync(book, null, ct);

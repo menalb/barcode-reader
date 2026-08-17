@@ -19,7 +19,7 @@ public class BarcodeLookupEndpoint(
 {
     public override void Configure()
     {
-        Get("/barcodelookup");
+        Get("/books/lookup");
         AllowAnonymous();
         Summary(s => s.Summary = "Look up a book by ISBN barcode via Google Books API");
     }

@@ -34,6 +34,7 @@ builder.Services.AddScoped<IBookCommand, BookCommandDb>();
 builder.Services.AddScoped<IEmbeddingService, EmbeddingService>();
 builder.Services.AddScoped<BookService>();
 
+builder.Services.AddProblemDetails();
 builder.Services.AddFastEndpoints();
 builder.Services.SwaggerDocument(o => o.DocumentSettings = s =>
 {

@@ -8,7 +8,7 @@ public class StoreBookEndpoint(BookService service) : Endpoint<StoreNewBookReque
 {
     public override void Configure()
     {
-        Post("/book");
+        Post("/books");
         AllowAnonymous();
         Summary(s => s.Summary = "Store a new book; returns 409 if ISBN already exists");
     }
@@ -20,13 +20,16 @@ public class StoreBookEndpoint(BookService service) : Endpoint<StoreNewBookReque
         switch (result)
         {
             case SuccessfulStoreBookResult ok:
+                HttpContext.Response.Headers.Location = $"/books/{ok.Book.Id}";
                 await HttpContext.Response.SendAsync(ok.Book, 201, null, ct);
                 break;
             case ISBNAlreadyStoredStoreBookResult:
-                await HttpContext.Response.SendStatusCodeAsync(409, ct);
+                await HttpContext.Response.SendProblemAsync(
+                    409, "Conflict", $"A book with ISBN '{req.ISBN}' already exists.", ct);
                 break;
             default:
-                await HttpContext.Response.SendStatusCodeAsync(500, ct);
+                await HttpContext.Response.SendProblemAsync(
+                    500, "Internal Server Error", "An unexpected error occurred while storing the book.", ct);
                 break;
         }
     }

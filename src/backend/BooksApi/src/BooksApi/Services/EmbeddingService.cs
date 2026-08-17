@@ -9,6 +9,7 @@ namespace BooksApi.Services;
 public interface IEmbeddingService
 {
     Task UpsertAsync(BookEntity book, CancellationToken ct = default);
+    Task DeleteAsync(string bookId, CancellationToken ct = default);
 }
 
 public class EmbeddingService(IMongoClient mongoClient, DbSettings dbSettings) : IEmbeddingService
@@ -25,13 +26,20 @@ public class EmbeddingService(IMongoClient mongoClient, DbSettings dbSettings) :
         var authors = book.Authors?.Select(a => a.Name).ToArray() ?? [];
         var record = new BookVector(book.Id, book.Title, book.SubTitle, authors, book.Description, vector);
 
-        var collection = mongoClient
-            .GetDatabase(dbSettings.DatabaseName)
-            .GetCollection<BookVector>(VectorCollection);
-
+        var collection = GetCollection();
         var filter = Builders<BookVector>.Filter.Eq(v => v.Id, book.Id);
         await collection.ReplaceOneAsync(filter, record, new ReplaceOptions { IsUpsert = true }, ct);
     }
+
+    public async Task DeleteAsync(string bookId, CancellationToken ct = default)
+    {
+        var collection = GetCollection();
+        var filter = Builders<BookVector>.Filter.Eq(v => v.Id, bookId);
+        await collection.DeleteOneAsync(filter, ct);
+    }
+
+    private IMongoCollection<BookVector> GetCollection() =>
+        mongoClient.GetDatabase(dbSettings.DatabaseName).GetCollection<BookVector>(VectorCollection);
 
     private static string BuildInput(BookEntity book)
     {

@@ -8,23 +8,18 @@ public class UpdateBookEndpoint(BookService service, IBookQuery query) : Endpoin
 {
     public override void Configure()
     {
-        Put("/book");
+        Put("/books/{id}");
         AllowAnonymous();
         Summary(s => s.Summary = "Update an existing book by Id");
     }
 
     public override async Task HandleAsync(UpdateBookRequest req, CancellationToken ct)
     {
-        if (string.IsNullOrEmpty(req.Id))
-        {
-            await HttpContext.Response.SendStatusCodeAsync(400, ct);
-            return;
-        }
-
         var existing = await query.GetById(req.Id);
         if (existing is null)
         {
-            await HttpContext.Response.SendNotFoundAsync(ct);
+            await HttpContext.Response.SendProblemAsync(
+                404, "Not Found", $"Book '{req.Id}' was not found.", ct);
             return;
         }
 

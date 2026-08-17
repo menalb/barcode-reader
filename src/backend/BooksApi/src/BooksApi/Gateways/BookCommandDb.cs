@@ -26,6 +26,9 @@ public class BookCommandDb(IMongoClient mongoClient, DbSettings dbSettings) : IB
         return book;
     }
 
+    public Task DeleteBook(string id) =>
+        _books.DeleteOneAsync(f => f.Id == id);
+
     private static BookEntity MapRequest(BookBaseEntity request) => new()
     {
         Title = request.Title,

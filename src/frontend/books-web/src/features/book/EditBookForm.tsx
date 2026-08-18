@@ -52,7 +52,7 @@ export function EditBookForm({ book, onSaved, onCancel }: EditBookFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-2xl rounded-sm border border-brass-dim/60 bg-surface p-6">
+    <form onSubmit={handleSubmit} className="mx-auto max-w-2xl rounded-sm border border-primary-dim/60 bg-surface p-6">
       <div className="flex items-start justify-between gap-4 border-b border-dashed border-surface-raised pb-4">
         <h2 className="font-display text-2xl text-paper">Edit book</h2>
         {book.images?.thumbnail && (
@@ -68,7 +68,7 @@ export function EditBookForm({ book, onSaved, onCancel }: EditBookFormProps) {
         <button
           type="submit"
           disabled={status === 'pending'}
-          className="rounded-sm border border-brass-dim px-5 py-2 font-mono text-xs uppercase tracking-widest text-brass transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-brass disabled:opacity-50"
+          className="rounded-sm border border-primary-dim px-5 py-2 font-mono text-xs uppercase tracking-widest text-primary transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:opacity-50"
         >
           {status === 'pending' ? 'Saving…' : 'Save changes'}
         </button>
@@ -76,7 +76,7 @@ export function EditBookForm({ book, onSaved, onCancel }: EditBookFormProps) {
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-sm border border-surface-raised px-5 py-2 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-paper focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
+          className="rounded-sm border border-surface-raised px-5 py-2 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-paper focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
         >
           Cancel
         </button>

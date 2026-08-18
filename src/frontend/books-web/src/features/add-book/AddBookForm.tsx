@@ -54,7 +54,7 @@ export function AddBookForm({ initial, onSaved }: AddBookFormProps) {
   const isConflict = error instanceof ApiError && error.status === 409
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto mt-10 max-w-2xl rounded-sm border border-brass-dim/60 bg-surface p-6">
+    <form onSubmit={handleSubmit} className="mx-auto mt-10 max-w-2xl rounded-sm border border-primary-dim/60 bg-surface p-6">
       <div className="flex items-start justify-between gap-4 border-b border-dashed border-surface-raised pb-4">
         <h2 className="font-display text-2xl text-paper">Add to catalogue</h2>
         {initial?.images?.thumbnail && (
@@ -70,7 +70,7 @@ export function AddBookForm({ initial, onSaved }: AddBookFormProps) {
         <button
           type="submit"
           disabled={status === 'pending'}
-          className="rounded-sm border border-brass-dim px-5 py-2 font-mono text-xs uppercase tracking-widest text-brass transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-brass disabled:opacity-50"
+          className="rounded-sm border border-primary-dim px-5 py-2 font-mono text-xs uppercase tracking-widest text-primary transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:opacity-50"
         >
           {status === 'pending' ? 'Saving…' : 'Save book'}
         </button>

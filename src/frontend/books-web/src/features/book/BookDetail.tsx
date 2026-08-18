@@ -10,7 +10,7 @@ interface BookDetailProps {
 
 function Pill({ children }: { children: string }) {
   return (
-    <span className="rounded-sm border border-brass-dim/60 bg-ink px-2 py-0.5 text-sm text-paper">{children}</span>
+    <span className="rounded-sm border border-primary-dim/60 bg-ink px-2 py-0.5 text-sm text-paper">{children}</span>
   )
 }
 
@@ -22,7 +22,7 @@ export function BookDetail({ book, onEdit }: BookDetailProps) {
   const colophon = [book.publisher, book.publishedDate, book.language, book.isbn].filter(Boolean).join(' · ')
 
   return (
-    <div className="mx-auto max-w-2xl rounded-sm border border-brass-dim/60 bg-surface p-6">
+    <div className="mx-auto max-w-2xl rounded-sm border border-primary-dim/60 bg-surface p-6">
       <div className="flex items-start justify-between gap-6 border-b border-dashed border-surface-raised pb-5">
         <div>
           <h1 className="font-display text-3xl text-paper">{book.title}</h1>
@@ -71,7 +71,7 @@ export function BookDetail({ book, onEdit }: BookDetailProps) {
             <button
               type="button"
               onClick={onEdit}
-              className="rounded-sm border border-brass-dim px-5 py-2 font-mono text-xs uppercase tracking-widest text-brass transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
+              className="rounded-sm border border-primary-dim px-5 py-2 font-mono text-xs uppercase tracking-widest text-primary transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             >
               Edit
             </button>
@@ -99,7 +99,7 @@ export function BookDetail({ book, onEdit }: BookDetailProps) {
             <button
               type="button"
               onClick={() => setConfirmingDelete(false)}
-              className="rounded-sm border border-surface-raised px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-paper focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
+              className="rounded-sm border border-surface-raised px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-paper focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             >
               Cancel
             </button>

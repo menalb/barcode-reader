@@ -35,7 +35,7 @@ export function AddBookPage() {
         <button
           type="button"
           onClick={reset}
-          className="mt-6 rounded-sm border border-brass-dim px-5 py-2 font-mono text-xs uppercase tracking-widest text-brass transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
+          className="mt-6 rounded-sm border border-primary-dim px-5 py-2 font-mono text-xs uppercase tracking-widest text-primary transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
         >
           Scan another
         </button>
@@ -93,7 +93,7 @@ export function AddBookPage() {
             <button
               type="button"
               onClick={() => lookup.refetch()}
-              className="rounded-sm border border-brass-dim px-4 py-2 font-mono text-xs uppercase tracking-widest text-brass hover:bg-surface-raised"
+              className="rounded-sm border border-primary-dim px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary hover:bg-surface-raised"
             >
               Retry
             </button>

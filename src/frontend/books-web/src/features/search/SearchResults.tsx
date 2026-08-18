@@ -40,7 +40,7 @@ export function SearchResults({ enabled, isPending, isError, error, data, query,
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 rounded-sm border border-brass-dim px-4 py-2 font-mono text-xs uppercase tracking-widest text-brass transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
+          className="mt-4 rounded-sm border border-primary-dim px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
         >
           Retry
         </button>

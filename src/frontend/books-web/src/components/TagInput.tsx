@@ -37,11 +37,11 @@ export function TagInput({ label, values, onChange, placeholder }: TagInputProps
   return (
     <label className="block">
       <span className="block font-mono text-xs uppercase tracking-widest text-muted">{label}</span>
-      <div className="mt-1 flex w-full flex-wrap items-center gap-1.5 rounded-sm border border-surface-raised bg-ink px-3 py-2 focus-within:border-brass focus-within:ring-1 focus-within:ring-brass">
+      <div className="mt-1 flex w-full flex-wrap items-center gap-1.5 rounded-sm border border-surface-raised bg-ink px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
         {values.map((value, index) => (
           <span
             key={value}
-            className="flex items-center gap-1 rounded-sm border border-brass-dim/60 bg-surface px-2 py-0.5 text-sm text-paper"
+            className="flex items-center gap-1 rounded-sm border border-primary-dim/60 bg-surface px-2 py-0.5 text-sm text-paper"
           >
             {value}
             <button

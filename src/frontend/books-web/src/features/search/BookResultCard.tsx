@@ -21,10 +21,10 @@ export function BookResultCard({ book, rank }: BookResultCardProps) {
     <Link
       to={`/books/${book.id}`}
       state={{ from: location.pathname + location.search }}
-      className="flex flex-col rounded-sm border border-surface-raised bg-surface p-5 transition-colors hover:border-brass-dim focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
+      className="flex flex-col rounded-sm border border-surface-raised bg-surface p-5 transition-colors hover:border-primary-dim focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
     >
       <div className="mb-3 flex items-center justify-between border-b border-dashed border-surface-raised pb-3">
-        <span className="font-mono text-xs tracking-widest text-brass">
+        <span className="font-mono text-xs tracking-widest text-primary">
           No. {String(rank).padStart(2, '0')}
         </span>
         {authors && (

@@ -42,7 +42,7 @@ export function BookPage() {
             <button
               type="button"
               onClick={() => refetch()}
-              className="mt-4 rounded-sm border border-brass-dim px-4 py-2 font-mono text-xs uppercase tracking-widest text-brass hover:bg-surface-raised"
+              className="mt-4 rounded-sm border border-primary-dim px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary hover:bg-surface-raised"
             >
               Retry
             </button>

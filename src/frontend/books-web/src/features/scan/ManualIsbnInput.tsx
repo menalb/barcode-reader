@@ -22,11 +22,11 @@ export function ManualIsbnInput({ onSubmit }: ManualIsbnInputProps) {
         onChange={(event) => setValue(event.target.value)}
         placeholder="or type the ISBN"
         aria-label="Enter ISBN manually"
-        className="w-full rounded-sm border border-surface-raised bg-surface px-4 py-2 font-mono text-sm text-paper placeholder:text-muted focus:border-brass focus:outline-none focus:ring-1 focus:ring-brass"
+        className="w-full rounded-sm border border-surface-raised bg-surface px-4 py-2 font-mono text-sm text-paper placeholder:text-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
       />
       <button
         type="submit"
-        className="rounded-sm border border-brass-dim px-4 py-2 font-mono text-xs uppercase tracking-widest text-brass transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
+        className="rounded-sm border border-primary-dim px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
       >
         Look up
       </button>

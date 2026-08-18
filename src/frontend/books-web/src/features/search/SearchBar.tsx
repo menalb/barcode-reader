@@ -7,10 +7,10 @@ interface SearchBarProps {
 export function SearchBar({ value, onChange, isSearching }: SearchBarProps) {
   return (
     <div className="mx-auto w-full max-w-xl">
-      <div className="inline-block rounded-t-sm border border-b-0 border-brass-dim/60 bg-surface px-3 py-1 font-mono text-xs tracking-[0.2em] text-brass uppercase">
+      <div className="inline-block rounded-t-sm border border-b-0 border-primary-dim/60 bg-surface px-3 py-1 font-mono text-xs tracking-[0.2em] text-primary uppercase">
         Search
       </div>
-      <div className="flex items-center rounded-tl-none rounded-sm border border-brass-dim/60 bg-surface px-4 py-3 focus-within:border-brass focus-within:ring-1 focus-within:ring-brass">
+      <div className="flex items-center rounded-tl-none rounded-sm border border-primary-dim/60 bg-surface px-4 py-3 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
         <input
           type="search"
           autoFocus

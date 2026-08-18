@@ -17,7 +17,7 @@ export function MatchPicker({ matches, onPick }: MatchPickerProps) {
             key={match.id}
             type="button"
             onClick={() => onPick(match)}
-            className="flex gap-3 rounded-sm border border-surface-raised bg-surface p-4 text-left transition-colors hover:border-brass-dim focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
+            className="flex gap-3 rounded-sm border border-surface-raised bg-surface p-4 text-left transition-colors hover:border-primary-dim focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
           >
             {match.images?.smallThumbnail && (
               <img src={match.images.smallThumbnail} alt="" className="h-20 w-14 flex-none object-cover" />

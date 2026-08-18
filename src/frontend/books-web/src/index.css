@@ -10,15 +10,15 @@
 @import "@fontsource/ibm-plex-mono/500.css";
 
 @theme {
-  --color-ink: #141f29;
-  --color-surface: #1c2b38;
-  --color-surface-raised: #24374a;
-  --color-paper: #ede7da;
-  --color-muted: #96a6b3;
-  --color-brass: #d9a54a;
-  --color-brass-dim: #9c7735;
+  --color-ink: #000000;
+  --color-surface: #161616;
+  --color-surface-raised: #232323;
+  --color-paper: #f2f2ef;
+  --color-muted: #9a9a9a;
+  --color-primary: #fd7e14;
+  --color-primary-dim: #c2660c;
   --color-sage: #7fa37a;
-  --color-rust: #c1584a;
+  --color-rust: #e5484d;
 
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -32,7 +32,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-brass);
+  background-color: var(--color-primary);
   color: var(--color-ink);
 }
 

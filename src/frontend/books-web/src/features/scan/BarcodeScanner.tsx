@@ -9,13 +9,13 @@ export function BarcodeScanner({ onDecoded }: BarcodeScannerProps) {
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-brass-dim/60 bg-surface">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-primary-dim/60 bg-surface">
         <video ref={videoRef} muted autoPlay playsInline className="h-full w-full object-cover" />
 
         {status === 'scanning' && (
           <div
             aria-hidden
-            className="absolute inset-x-0 h-px bg-brass shadow-[0_0_8px_2px_rgba(217,165,74,0.6)] animate-[scan-sweep_2.4s_ease-in-out_infinite]"
+            className="absolute inset-x-0 h-px bg-primary shadow-[0_0_8px_2px_rgba(253,126,20,0.6)] animate-[scan-sweep_2.4s_ease-in-out_infinite]"
           />
         )}
 

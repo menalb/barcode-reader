@@ -45,7 +45,8 @@ public class SemanticSearchEndpoint(IMongoClient mongoClient, DbSettings dbSetti
                 Description = f.Description,
                 Title = f.Title,
                 SubTitle = f.SubTitle,
-                Authors = f.Authors
+                Authors = f.Authors,
+                Categories = f.Categories
             }))
             .ToListAsync(ct);
 

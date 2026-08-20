@@ -1,17 +1,12 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { BookEntity } from '../../api/types'
+import { Pill } from '../../components/Pill'
 import { useDeleteBook } from './useDeleteBook'
 
 interface BookDetailProps {
   book: BookEntity
   onEdit: () => void
-}
-
-function Pill({ children }: { children: string }) {
-  return (
-    <span className="rounded-sm border border-primary-dim/60 bg-ink px-2 py-0.5 text-sm text-paper">{children}</span>
-  )
 }
 
 export function BookDetail({ book, onEdit }: BookDetailProps) {

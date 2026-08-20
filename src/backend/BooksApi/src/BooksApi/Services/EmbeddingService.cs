@@ -22,7 +22,8 @@ public class EmbeddingService(IMongoClient mongoClient, DbSettings dbSettings, L
         var vector = embedder.Embed(input).Values.ToArray();
 
         var authors = book.Authors?.Select(a => a.Name).ToArray() ?? [];
-        var record = new BookVector(book.Id, book.Title, book.SubTitle, authors, book.Description, vector);
+        var categories = book.Categories?.Select(c => c.Name).ToArray() ?? [];
+        var record = new BookVector(book.Id, book.Title, book.SubTitle, authors, categories, book.Description, vector);
 
         var collection = GetCollection();
         var filter = Builders<BookVector>.Filter.Eq(v => v.Id, book.Id);

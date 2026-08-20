@@ -4,6 +4,7 @@ export interface SemanticSearchResult {
   subTitle?: string | null
   description?: string | null
   authors?: string[] | null
+  categories?: string[] | null
 }
 
 export interface AuthorInfo {

@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { Pill } from '../../components/Pill'
 import type { SemanticSearchResult } from '../../api/types'
 
 interface BookResultCardProps {
@@ -36,6 +37,16 @@ export function BookResultCard({ book, rank }: BookResultCardProps) {
 
       <h3 className="font-display text-lg leading-snug text-paper">{book.title}</h3>
       {book.subTitle && <p className="mt-1 font-display text-sm italic text-muted">{book.subTitle}</p>}
+
+      {book.categories && book.categories.length > 0 && (
+        <div className="mt-2 flex flex-wrap gap-1">
+          {book.categories.map((category) => (
+            <Pill key={category} small>
+              {category}
+            </Pill>
+          ))}
+        </div>
+      )}
 
       {book.description && (
         <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted">{book.description}</p>

@@ -11,5 +11,6 @@ public record BookVector(
     string Title,
     string? SubTitle,
     string[] Authors,
+    string[]? Categories,
     string? Description,
     float[] Embeddings);

@@ -21,6 +21,11 @@ Parameters:
     Description: Allowed OAuth sign-out redirect URLs for the frontend
     Default: http://localhost:5173
 
+  FrontendUrl:
+    Type: String
+    Description: Deployed frontend origin, allowed for CORS alongside localhost dev
+    Default: http://localhost:5173
+
 Globals:
   Function:
     Runtime: provided.al2023
@@ -59,6 +64,8 @@ Resources:
           GoogleAPI__BaseUrl: !Ref GoogleApiBaseUrl
           Auth__Authority: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${BooksUserPool}
           Auth__ClientId: !Ref BooksUserPoolClient
+          Cors__AllowedOrigins__0: !Ref FrontendUrl
+          Cors__AllowedOrigins__1: http://localhost:5173
           ASPNETCORE_ENVIRONMENT: Production
       Events:
         ProxyApiRoot:

@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: books-web — Amplify Hosting for the React/Vite frontend (manual deploy, no Git connection)
+
+Resources:
+  BooksWebApp:
+    Type: AWS::Amplify::App
+    Properties:
+      Name: books-web
+      Platform: WEB
+      CustomRules:
+        - Source: /<*>
+          Target: /index.html
+          Status: '404-200'
+
+  BooksWebProdBranch:
+    Type: AWS::Amplify::Branch
+    Properties:
+      AppId: !GetAtt BooksWebApp.AppId
+      BranchName: prod
+      Stage: PRODUCTION
+      EnableAutoBuild: false
+
+Outputs:
+  AppId:
+    Description: Amplify App ID
+    Value: !GetAtt BooksWebApp.AppId
+
+  DefaultDomain:
+    Description: Amplify default domain
+    Value: !GetAtt BooksWebApp.DefaultDomain
+
+  AppUrl:
+    Description: Full URL of the prod branch
+    Value: !Sub https://prod.${BooksWebApp.DefaultDomain}

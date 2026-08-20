@@ -8,13 +8,13 @@ public class DeleteBookRequest
     public string Id { get; set; } = string.Empty;
 }
 
-public class DeleteBookEndpoint(IBookQuery query, IBookCommand command, IEmbeddingService embeddings)
+public class DeleteBookEndpoint(IBookQuery query, IBookCommand command)
     : Endpoint<DeleteBookRequest>
 {
     public override void Configure()
     {
         Delete("/books/{id}");
-        Summary(s => s.Summary = "Delete a book and its embedding by Id");
+        Summary(s => s.Summary = "Delete a book by Id");
     }
 
     public override async Task HandleAsync(DeleteBookRequest req, CancellationToken ct)
@@ -28,7 +28,6 @@ public class DeleteBookEndpoint(IBookQuery query, IBookCommand command, IEmbeddi
         }
 
         await command.DeleteBook(req.Id);
-        await embeddings.DeleteAsync(req.Id, ct);
         await HttpContext.Response.SendNoContentAsync(ct);
     }
 }

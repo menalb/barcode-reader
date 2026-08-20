@@ -24,6 +24,10 @@ public class BookEntity : BookBaseEntity
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
     public string Id { get; set; } = string.Empty;
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    [BsonIgnoreIfNull]
+    public float[]? Embeddings { get; set; }
 }
 
 public class BookImages

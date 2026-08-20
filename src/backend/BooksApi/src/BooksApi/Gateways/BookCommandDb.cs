@@ -22,6 +22,12 @@ public class BookCommandDb(IMongoClient mongoClient, DbSettings dbSettings) : IB
     {
         var book = MapRequest(request);
         book.Id = request.Id;
+
+        book.Embeddings = await _books
+            .Find(f => f.Id == book.Id)
+            .Project(f => f.Embeddings)
+            .FirstOrDefaultAsync();
+
         await _books.ReplaceOneAsync(f => f.Id == book.Id, book);
         return book;
     }

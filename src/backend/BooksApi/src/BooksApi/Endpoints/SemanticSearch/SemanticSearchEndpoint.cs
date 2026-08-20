@@ -26,28 +26,30 @@ public class SemanticSearchEndpoint(IMongoClient mongoClient, DbSettings dbSetti
     {
         var collection = mongoClient
             .GetDatabase(dbSettings.DatabaseName)
-            .GetCollection<BookVector>("books-vector");
+            .GetCollection<BookEntity>(dbSettings.CollectionName);
 
         var target = embedder.Embed(req.Query);
-        var options = new VectorSearchOptions<BookVector>
+        var options = new VectorSearchOptions<BookEntity>
         {
             IndexName = "books_vector_index",
             NumberOfCandidates = 150
         };
 
-        var results = await collection
+        var matches = await collection
             .Aggregate()
             .VectorSearch(m => m.Embeddings, target.Values, req.Limit, options)
-            .Project(Builders<BookVector>.Projection.Expression(f => new SemanticSearchResult
-            {
-                Id = f.Id,
-                Description = f.Description,
-                Title = f.Title,
-                SubTitle = f.SubTitle,
-                Authors = f.Authors,
-                Categories = f.Categories
-            }))
+            .Project<BookEntity>(Builders<BookEntity>.Projection.Exclude(f => f.Embeddings))
             .ToListAsync(ct);
+
+        var results = matches.Select(b => new SemanticSearchResult
+        {
+            Id = b.Id,
+            Title = b.Title,
+            SubTitle = b.SubTitle,
+            Description = b.Description,
+            Authors = b.Authors?.Select(a => a.Name).ToArray(),
+            Categories = b.Categories?.Select(c => c.Name).ToArray()
+        }).ToList();
 
         await HttpContext.Response.SendOkAsync(results, null, ct);
     }

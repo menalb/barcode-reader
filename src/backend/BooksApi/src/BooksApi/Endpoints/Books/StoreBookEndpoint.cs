@@ -9,7 +9,6 @@ public class StoreBookEndpoint(BookService service) : Endpoint<StoreNewBookReque
     public override void Configure()
     {
         Post("/books");
-        AllowAnonymous();
         Summary(s => s.Summary = "Store a new book; returns 409 if ISBN already exists");
     }
 

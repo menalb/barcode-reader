@@ -1,3 +1,5 @@
+import { getAccessToken, notifyUnauthorized } from '../auth/authToken'
+
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
 
 export type ApiErrorKind = 'network' | 'validation' | 'server'
@@ -30,11 +32,21 @@ function buildUrl(path: string, params?: Record<string, string | number>): URL {
 }
 
 async function request(url: URL, init?: RequestInit): Promise<Response> {
+  const token = getAccessToken()
+  const headers = new Headers(init?.headers)
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`)
+  }
+
   let response: Response
   try {
-    response = await fetch(url, init)
+    response = await fetch(url, { ...init, headers })
   } catch {
     throw new ApiError('network', 'Could not reach the catalogue.')
+  }
+
+  if (response.status === 401) {
+    notifyUnauthorized()
   }
 
   if (!response.ok) {

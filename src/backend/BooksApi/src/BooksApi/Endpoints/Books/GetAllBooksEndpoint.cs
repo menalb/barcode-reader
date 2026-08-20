@@ -16,7 +16,6 @@ public class GetAllBooksEndpoint(IBookQuery query) : Endpoint<GetBooksRequest>
     public override void Configure()
     {
         Get("/books");
-        AllowAnonymous();
         Summary(s => s.Summary = "Get books sorted by title, paginated");
     }
 

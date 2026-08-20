@@ -1,12 +1,54 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import { useAuth } from 'react-oidc-context'
 import { NavBar } from './components/NavBar'
 import { SearchPage } from './features/search/SearchPage'
+import { setAccessToken, setUnauthorizedHandler } from './auth/authToken'
 
 const AddBookPage = lazy(() => import('./features/add-book/AddBookPage').then((m) => ({ default: m.AddBookPage })))
 const BookPage = lazy(() => import('./features/book/BookPage').then((m) => ({ default: m.BookPage })))
 
+function CenteredMessage({ children }: { children: React.ReactNode }) {
+  return <div className="flex min-h-screen items-center justify-center px-6 text-center">{children}</div>
+}
+
 function App() {
+  const auth = useAuth()
+
+  useEffect(() => {
+    setAccessToken(auth.user?.access_token ?? null)
+  }, [auth.user])
+
+  useEffect(() => {
+    setUnauthorizedHandler(() => auth.signinRedirect())
+    return () => setUnauthorizedHandler(null)
+  }, [auth])
+
+  if (auth.isLoading) {
+    return <CenteredMessage><p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Loading…</p></CenteredMessage>
+  }
+
+  if (auth.error) {
+    return (
+      <CenteredMessage>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-rust">Sign-in failed: {auth.error.message}</p>
+      </CenteredMessage>
+    )
+  }
+
+  if (!auth.isAuthenticated) {
+    return (
+      <CenteredMessage>
+        <button
+          onClick={() => auth.signinRedirect()}
+          className="rounded-sm border border-primary bg-primary px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-ink transition-colors hover:bg-primary-dim"
+        >
+          Sign in
+        </button>
+      </CenteredMessage>
+    )
+  }
+
   return (
     <>
       <NavBar />

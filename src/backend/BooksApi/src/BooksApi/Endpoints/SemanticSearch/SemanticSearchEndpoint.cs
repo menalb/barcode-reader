@@ -19,7 +19,6 @@ public class SemanticSearchEndpoint(IMongoClient mongoClient, DbSettings dbSetti
     public override void Configure()
     {
         Get("/books/search");
-        AllowAnonymous();
         Summary(s => s.Summary = "Semantic vector search over books using local embeddings");
     }
 

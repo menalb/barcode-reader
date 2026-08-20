@@ -14,7 +14,6 @@ public class GetBookByIdEndpoint(IBookQuery query) : Endpoint<GetBookByIdRequest
     public override void Configure()
     {
         Get("/books/{id}");
-        AllowAnonymous();
         Summary(s => s.Summary = "Get a single book by MongoDB ObjectId");
     }
 

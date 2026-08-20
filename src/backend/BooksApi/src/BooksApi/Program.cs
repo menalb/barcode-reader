@@ -7,19 +7,29 @@ using FastEndpoints.Swagger;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using ProblemDetails = Microsoft.AspNetCore.Mvc.ProblemDetails;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using MongoDB.Driver;
 using SmartComponents.LocalEmbeddings;
+using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddAWSLambdaHosting(LambdaEventSource.HttpApi);
 
+// Production secrets (Mongo connection string, Google API key) come from SSM Parameter
+// Store SecureString values, not CloudFormation parameters or Lambda env vars — SSM_PATH
+// is set by serverless.template.yml; local dev has no SSM_PATH and falls back to user-secrets.
+var ssmPath = Environment.GetEnvironmentVariable("SSM_PATH");
+if (!string.IsNullOrEmpty(ssmPath))
+{
+    builder.Configuration.AddSystemsManager(ssmPath);
+}
+
 // Database
 var dbSettings = new DbSettings
 {
-    ConnectionString = Environment.GetEnvironmentVariable("MONGODB_URI")
-                       ?? builder.Configuration["DbSettings:ConnectionString"]
-                       ?? throw new InvalidOperationException("MONGODB_URI not configured"),
+    ConnectionString = builder.Configuration["DbSettings:ConnectionString"]
+                       ?? throw new InvalidOperationException("DbSettings:ConnectionString not configured"),
     DatabaseName = builder.Configuration["DbSettings:DatabaseName"] ?? "BooksDb",
     CollectionName = builder.Configuration["DbSettings:CollectionName"] ?? "books"
 };
@@ -43,13 +53,32 @@ builder.Services.AddScoped<IBookCommand, BookCommandDb>();
 builder.Services.AddScoped<IEmbeddingService, EmbeddingService>();
 builder.Services.AddScoped<BookService>();
 
-// Auth — infrastructure wired, no endpoints require it yet (all use AllowAnonymous)
+// Auth — validates Cognito access tokens. Cognito access tokens carry no "aud" claim
+// (only ID tokens do, and ID tokens must never be accepted by an API), so audience
+// validation is done manually against the "client_id" claim instead.
+var cognitoClientId = builder.Configuration["Auth:ClientId"];
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         options.Authority = builder.Configuration["Auth:Authority"];
-        options.Audience = builder.Configuration["Auth:Audience"];
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateAudience = false
+        };
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = context =>
+            {
+                var tokenUse = context.Principal?.FindFirstValue("token_use");
+                var clientId = context.Principal?.FindFirstValue("client_id");
+                if (tokenUse != "access" || clientId != cognitoClientId)
+                {
+                    context.Fail("Token is not a valid Cognito access token for this client.");
+                }
+                return Task.CompletedTask;
+            }
+        };
     });
 builder.Services.AddAuthorization();
 

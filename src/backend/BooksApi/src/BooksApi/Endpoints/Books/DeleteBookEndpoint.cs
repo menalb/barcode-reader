@@ -14,7 +14,6 @@ public class DeleteBookEndpoint(IBookQuery query, IBookCommand command, IEmbeddi
     public override void Configure()
     {
         Delete("/books/{id}");
-        AllowAnonymous();
         Summary(s => s.Summary = "Delete a book and its embedding by Id");
     }
 

@@ -134,3 +134,5 @@ yarn.lock
 .barcode-reader-venv/
 bin/
 obj/
+
+*.toml

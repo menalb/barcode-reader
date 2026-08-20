@@ -1,0 +1,145 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: BooksApi — ASP.NET Core 10 + FastEndpoints on Lambda (HTTP API v2)
+
+Parameters:
+  GoogleApiBaseUrl:
+    Type: String
+    Default: https://www.googleapis.com/
+
+  CognitoDomainPrefix:
+    Type: String
+    Description: Globally-unique prefix for the Cognito Hosted UI domain (https://<prefix>.auth.<region>.amazoncognito.com)
+
+  CallbackUrls:
+    Type: CommaDelimitedList
+    Description: Allowed OAuth callback URLs for the frontend (Hosted UI redirect target)
+    Default: http://localhost:5173/callback
+
+  LogoutUrls:
+    Type: CommaDelimitedList
+    Description: Allowed OAuth sign-out redirect URLs for the frontend
+    Default: http://localhost:5173
+
+Globals:
+  Function:
+    Runtime: provided.al2023
+    MemorySize: 512
+    Timeout: 30
+
+Resources:
+  BooksApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Zip
+      CodeUri: .
+      Handler: bootstrap
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - ssm:GetParameter
+                - ssm:GetParameters
+                - ssm:GetParametersByPath
+              Resource:
+                - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/books-app/${AWS::StackName}
+                - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/books-app/${AWS::StackName}/*
+            - Effect: Allow
+              Action:
+                - kms:Decrypt
+              Resource: '*'
+              Condition:
+                StringEquals:
+                  kms:ViaService: !Sub ssm.${AWS::Region}.amazonaws.com
+      Environment:
+        Variables:
+          SSM_PATH: !Sub /books-app/${AWS::StackName}
+          GoogleAPI__BaseUrl: !Ref GoogleApiBaseUrl
+          Auth__Authority: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${BooksUserPool}
+          Auth__ClientId: !Ref BooksUserPoolClient
+          ASPNETCORE_ENVIRONMENT: Production
+      Events:
+        ProxyApiRoot:
+          Type: HttpApi
+          Properties:
+            Path: /
+            Method: ANY
+        ProxyApi:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+
+  BooksUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: books-app-users
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireUppercase: true
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+      Schema:
+        - Name: email
+          AttributeDataType: String
+          Required: true
+          Mutable: true
+
+  BooksUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref BooksUserPool
+      ClientName: books-web
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      SupportedIdentityProviders:
+        - COGNITO
+      AllowedOAuthFlows:
+        - code
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthScopes:
+        - openid
+        - email
+        - profile
+      CallbackURLs: !Ref CallbackUrls
+      LogoutURLs: !Ref LogoutUrls
+      PreventUserExistenceErrors: ENABLED
+
+  BooksUserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      Domain: !Ref CognitoDomainPrefix
+      UserPoolId: !Ref BooksUserPool
+
+Outputs:
+  ApiURL:
+    Description: API endpoint URL
+    Value: !Sub https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/
+
+  CognitoUserPoolId:
+    Description: Cognito User Pool ID
+    Value: !Ref BooksUserPool
+
+  CognitoUserPoolClientId:
+    Description: Cognito App Client ID (public SPA client, no secret) — used by the frontend and as Auth:Audience/ClientId in BooksApi config
+    Value: !Ref BooksUserPoolClient
+
+  CognitoIssuerUrl:
+    Description: OIDC issuer URL — use as Auth:Authority in BooksApi config
+    Value: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${BooksUserPool}
+
+  CognitoHostedUiDomain:
+    Description: Cognito Hosted UI base URL — used by the frontend for signinRedirect
+    Value: !Sub https://${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com

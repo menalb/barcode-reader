@@ -9,7 +9,6 @@ public class UpdateBookEndpoint(BookService service, IBookQuery query) : Endpoin
     public override void Configure()
     {
         Put("/books/{id}");
-        AllowAnonymous();
         Summary(s => s.Summary = "Update an existing book by Id");
     }
 

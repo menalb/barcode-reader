@@ -1,3 +1,4 @@
+using BooksApi.Infrastructure;
 using BooksApi.Services;
 using FastEndpoints;
 
@@ -14,6 +15,7 @@ public class DeleteBookEndpoint(IBookQuery query, IBookCommand command)
     public override void Configure()
     {
         Delete("/books/{id}");
+        Policies(AuthorizationPolicies.AdminOnly);
         Summary(s => s.Summary = "Delete a book by Id");
     }
 

@@ -1,3 +1,6 @@
+# Local dev overrides (not for source control)
+src/backend/BooksApi/src/BooksApi/appsettings.Development.json
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

@@ -1,3 +1,4 @@
+using BooksApi.Infrastructure;
 using BooksApi.Models.Book;
 using BooksApi.Services;
 using FastEndpoints;
@@ -9,6 +10,7 @@ public class UpdateBookEndpoint(BookService service, IBookQuery query) : Endpoin
     public override void Configure()
     {
         Put("/books/{id}");
+        Policies(AuthorizationPolicies.AdminOnly);
         Summary(s => s.Summary = "Update an existing book by Id");
     }
 

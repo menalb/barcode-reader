@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { BookEntity } from '../../api/types'
 import { Pill } from '../../components/Pill'
+import { useIsAdmin } from '../../auth/useIsAdmin'
 import { useDeleteBook } from './useDeleteBook'
 
 interface BookDetailProps {
@@ -13,6 +14,7 @@ export function BookDetail({ book, onEdit }: BookDetailProps) {
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const { mutate: remove, status } = useDeleteBook()
   const navigate = useNavigate()
+  const isAdmin = useIsAdmin()
 
   const colophon = [book.publisher, book.publishedDate, book.language, book.isbn].filter(Boolean).join(' · ')
 
@@ -61,7 +63,7 @@ export function BookDetail({ book, onEdit }: BookDetailProps) {
       </div>
 
       <div className="mt-6 flex items-center gap-4">
-        {!confirmingDelete && (
+        {isAdmin && !confirmingDelete && (
           <>
             <button
               type="button"

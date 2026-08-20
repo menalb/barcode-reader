@@ -1,9 +1,10 @@
 import { Suspense, lazy, useEffect } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from 'react-oidc-context'
 import { NavBar } from './components/NavBar'
 import { SearchPage } from './features/search/SearchPage'
 import { setAccessToken, setUnauthorizedHandler } from './auth/authToken'
+import { useIsAdmin } from './auth/useIsAdmin'
 
 const AddBookPage = lazy(() => import('./features/add-book/AddBookPage').then((m) => ({ default: m.AddBookPage })))
 const BookPage = lazy(() => import('./features/book/BookPage').then((m) => ({ default: m.BookPage })))
@@ -14,6 +15,7 @@ function CenteredMessage({ children }: { children: React.ReactNode }) {
 
 function App() {
   const auth = useAuth()
+  const isAdmin = useIsAdmin()
 
   useEffect(() => {
     setAccessToken(auth.user?.access_token ?? null)
@@ -54,7 +56,10 @@ function App() {
       <NavBar />
       <Routes>
         <Route path="/" element={<SearchPage />} />
-        <Route path="/add" element={<Suspense fallback={null}><AddBookPage /></Suspense>} />
+        <Route
+          path="/add"
+          element={isAdmin ? <Suspense fallback={null}><AddBookPage /></Suspense> : <Navigate to="/" replace />}
+        />
         <Route path="/books/:id" element={<Suspense fallback={null}><BookPage /></Suspense>} />
       </Routes>
     </>

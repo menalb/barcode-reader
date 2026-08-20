@@ -61,6 +61,9 @@ builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
+        // Keep raw JWT claim types (e.g. "sub") instead of ASP.NET Core's default
+        // ClaimTypes remapping, so RequireClaim("sub", ...) below matches the token as-is.
+        options.MapInboundClaims = false;
         options.Authority = builder.Configuration["Auth:Authority"];
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -80,7 +83,14 @@ builder.Services
             }
         };
     });
-builder.Services.AddAuthorization();
+
+// Admin allow-list: Cognito `sub` values permitted to add/edit/delete books. Not secret —
+// a Cognito sub isn't a credential — so it lives in plain config, not user-secrets/SSM.
+var adminUserIds = (builder.Configuration["Auth:AdminUserIds"] ?? string.Empty)
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy(AuthorizationPolicies.AdminOnly, policy => policy.RequireClaim("sub", adminUserIds)));
 
 // CORS — origins from config; falls back to any origin when list is empty (dev/test)
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];

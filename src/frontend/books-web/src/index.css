@@ -54,3 +54,27 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Retheme CopilotKit's chat UI (default light theme) to match the app's ink/paper palette. */
+.book-chat {
+  --copilot-kit-primary-color: var(--color-primary);
+  --copilot-kit-contrast-color: var(--color-ink);
+  --copilot-kit-background-color: var(--color-surface);
+  --copilot-kit-input-background-color: var(--color-surface-raised);
+  --copilot-kit-secondary-color: var(--color-surface-raised);
+  --copilot-kit-secondary-contrast-color: var(--color-paper);
+  --copilot-kit-separator-color: var(--color-surface-raised);
+  --copilot-kit-muted-color: var(--color-muted);
+  --copilot-kit-error-background: var(--color-surface-raised);
+  --copilot-kit-error-border: var(--color-rust);
+  --copilot-kit-error-text: var(--color-rust);
+  font-family: var(--font-body);
+}
+
+.book-chat .copilotKitMessage {
+  border-radius: 2px;
+}
+
+.book-chat .copilotKitInput {
+  border-radius: 2px;
+}

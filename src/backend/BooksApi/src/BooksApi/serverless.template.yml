@@ -143,6 +143,93 @@ Resources:
     Properties:
       Domain: !Ref CognitoDomainPrefix
       UserPoolId: !Ref BooksUserPool
+      ManagedLoginVersion: 2
+
+  # Styles the Hosted UI to match the frontend's theme (src/frontend/books-web/src/index.css
+  # @theme block) — dark background, orange primary accent. No logo: the only image asset in
+  # the frontend is a leftover scaffolding favicon unrelated to the real theme.
+  BooksManagedLoginBranding:
+    Type: AWS::Cognito::ManagedLoginBranding
+    Properties:
+      UserPoolId: !Ref BooksUserPool
+      ClientId: !Ref BooksUserPoolClient
+      ReturnMergedResources: false
+      UseCognitoProvidedValues: false
+      Settings:
+        categories:
+          global:
+            colorSchemeMode: DARK
+          form:
+            location:
+              horizontal: CENTER
+              vertical: CENTER
+        components:
+          pageBackground:
+            darkMode:
+              color: "000000ff"
+            image:
+              enabled: false
+          form:
+            borderRadius: 4.0
+            darkMode:
+              backgroundColor: "161616ff"
+              borderColor: "232323ff"
+          pageText:
+            darkMode:
+              headingColor: "f2f2efff"
+              bodyColor: "f2f2efff"
+              descriptionColor: "9a9a9aff"
+          primaryButton:
+            darkMode:
+              defaults:
+                backgroundColor: "fd7e14ff"
+                textColor: "000000ff"
+              hover:
+                backgroundColor: "c2660cff"
+                textColor: "000000ff"
+              active:
+                backgroundColor: "c2660cff"
+                textColor: "000000ff"
+          secondaryButton:
+            darkMode:
+              defaults:
+                backgroundColor: "161616ff"
+                borderColor: "fd7e14ff"
+                textColor: "fd7e14ff"
+              hover:
+                backgroundColor: "232323ff"
+                borderColor: "c2660cff"
+                textColor: "c2660cff"
+          alert:
+            darkMode:
+              error:
+                backgroundColor: "161616ff"
+                borderColor: "e5484dff"
+        componentClasses:
+          buttons:
+            borderRadius: 4.0
+          input:
+            borderRadius: 4.0
+            darkMode:
+              defaults:
+                backgroundColor: "161616ff"
+                borderColor: "232323ff"
+              placeholderColor: "9a9a9aff"
+          inputLabel:
+            darkMode:
+              textColor: "f2f2efff"
+          inputDescription:
+            darkMode:
+              textColor: "9a9a9aff"
+          link:
+            darkMode:
+              defaults:
+                textColor: "fd7e14ff"
+              hover:
+                textColor: "c2660cff"
+          focusState:
+            darkMode:
+              borderColor: "fd7e14ff"
 
 Outputs:
   ApiURL:

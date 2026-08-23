@@ -46,6 +46,9 @@ async function request(url: URL, init?: RequestInit): Promise<Response> {
   }
 
   if (response.status === 401) {
+    // Kicks off a redirect via App.tsx's unauthorized handler, but we still fall through and
+    // throw below: the redirect is async/navigational, so callers (React Query etc.) still need
+    // a rejected promise to resolve their own error state correctly in the meantime.
     notifyUnauthorized()
   }
 

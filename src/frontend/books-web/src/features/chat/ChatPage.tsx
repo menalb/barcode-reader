@@ -43,15 +43,18 @@ function ChatPanel() {
   })
 
   return (
-    <div className="mx-auto h-[calc(100vh-8rem)] max-w-3xl px-6">
-      <CopilotChat
-        instructions="Help the user find and discover books in their catalogue."
-        labels={{
-          title: 'Book chat',
-          initial: 'Ask me to find books on a topic, or ask what you should read next.',
-        }}
-      />
-    </div>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-6 pb-10 pt-10">
+      <div className="flex flex-1 flex-col overflow-hidden rounded-sm border border-surface-raised bg-surface">
+        <CopilotChat
+          className="book-chat min-h-0 flex-1"
+          instructions="Help the user find and discover books in their catalogue."
+          labels={{
+            title: 'Book chat',
+            initial: 'Ask me to find books on a topic, or ask what you should read next.',
+          }}
+        />
+      </div>
+    </main>
   )
 }
 

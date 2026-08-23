@@ -11,7 +11,11 @@ export const oidcConfig: AuthProviderProps = {
   redirect_uri: `${window.location.origin}/callback`,
   response_type: 'code',
   scope: 'openid email profile',
-  // Cognito access tokens carry no refresh grace beyond expiry — silent renew via refresh token
+  // Cognito access tokens carry no refresh grace beyond expiry — silent renew via refresh token.
+  // Known accepted limitation: the renewal timer this drives can be throttled by the browser in
+  // a backgrounded tab, so renewal can lag behind actual expiry. Covered by App.tsx's
+  // addAccessTokenExpired handler (proactive redirect) and the existing API 401 safety net —
+  // not worth a visibilitychange-triggered renewal for this app's scope.
   automaticSilentRenew: true,
   // Keep tokens out of localStorage (persists across tabs/sessions, wider XSS blast radius);
   // sessionStorage is cleared when the tab closes.

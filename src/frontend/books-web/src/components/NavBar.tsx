@@ -23,6 +23,9 @@ export function NavBar() {
       <NavLink to="/" end className={({ isActive }) => `${linkBase} ${isActive ? linkActive : linkInactive}`}>
         Search
       </NavLink>
+      <NavLink to="/chat" className={({ isActive }) => `${linkBase} ${isActive ? linkActive : linkInactive}`}>
+        Chat
+      </NavLink>
       {isAdmin && (
         <NavLink to="/add" className={({ isActive }) => `${linkBase} ${isActive ? linkActive : linkInactive}`}>
           Add a book

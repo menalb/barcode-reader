@@ -1,0 +1,56 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: chat-proxy — thin AG-UI protocol proxy in front of BooksApi's chat agent (HTTP API v2)
+
+Parameters:
+  BooksApiAguiUrl:
+    Type: String
+    Description: BooksApi's AG-UI chat endpoint, e.g. https://<api-id>.execute-api.<region>.amazonaws.com/agui/chat
+
+  FrontendUrl:
+    Type: String
+    Description: Deployed books-web origin, allowed for CORS alongside localhost dev
+    Default: http://localhost:5173
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    MemorySize: 256
+    Timeout: 30
+
+Resources:
+  ChatProxyFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      # Not esbuild: several of @copilotkit/runtime's own dependencies (pino among others)
+      # call createRequire(import.meta.url) internally, which esbuild rewrites to undefined
+      # when bundling ESM into a single CJS file — crashing at cold start. Excluding each
+      # offending package one at a time isn't stable against a dependency tree this size, so
+      # the Makefile below skips bundling entirely: plain tsc output + a real node_modules,
+      # where every package loads its own files and import.meta.url works natively.
+      BuildMethod: makefile
+    Properties:
+      CodeUri: .
+      Handler: lambda.handler
+      Policies:
+        - AWSLambdaBasicExecutionRole
+      Environment:
+        Variables:
+          BOOKS_API_AGUI_URL: !Ref BooksApiAguiUrl
+          CORS_ALLOWED_ORIGINS: !Sub "${FrontendUrl},http://localhost:5173"
+      Events:
+        ProxyApiRoot:
+          Type: HttpApi
+          Properties:
+            Path: /
+            Method: ANY
+        ProxyApi:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+
+Outputs:
+  ApiURL:
+    Description: chat-proxy endpoint URL
+    Value: !Sub https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/

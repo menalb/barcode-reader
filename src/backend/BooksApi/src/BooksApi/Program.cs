@@ -1,11 +1,15 @@
+using Amazon.BedrockRuntime;
 using Amazon.Lambda.AspNetCoreServer.Hosting;
 using BooksApi.Gateways;
 using BooksApi.Infrastructure;
 using BooksApi.Services;
+using BooksApi.Services.Chat;
 using FastEndpoints;
 using FastEndpoints.Swagger;
+using Microsoft.Agents.AI.Hosting.AGUI.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using ProblemDetails = Microsoft.AspNetCore.Mvc.ProblemDetails;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using MongoDB.Driver;
@@ -52,6 +56,14 @@ builder.Services.AddScoped<IBookQuery, BookQueryDb>();
 builder.Services.AddScoped<IBookCommand, BookCommandDb>();
 builder.Services.AddScoped<IEmbeddingService, EmbeddingService>();
 builder.Services.AddScoped<BookService>();
+
+// Singleton — its only dependencies (IMongoClient, DbSettings, LocalEmbedder) are themselves
+// singletons, and it needs to be resolvable once at startup to build the chat agent below.
+builder.Services.AddSingleton<ISemanticSearchService, SemanticSearchService>();
+
+// Bedrock (Qwen, via the native Converse API) + AG-UI hosting for chat
+builder.Services.Configure<BedrockConfig>(builder.Configuration.GetSection("Bedrock"));
+builder.Services.AddAGUIServer();
 
 // Auth — validates Cognito access tokens. Cognito access tokens carry no "aud" claim
 // (only ID tokens do, and ID tokens must never be accepted by an API), so audience
@@ -131,6 +143,17 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseFastEndpoints();
 app.MapHealthChecks("/health");
+
+// Chat agent — built once at startup (chatClient/search dependencies are singletons).
+// Requires authentication like the rest of the app's writes, but no AdminOnly restriction:
+// any logged-in user can chat.
+// Credentials/region resolve via the default AWS SDK chain: the Lambda execution role in
+// production, the local AWS profile/env vars in dev — no Bedrock secret to manage.
+var bedrockConfig = app.Services.GetRequiredService<IOptions<BedrockConfig>>().Value;
+IAmazonBedrockRuntime bedrockRuntime = new AmazonBedrockRuntimeClient();
+IChatClient bedrockChatClient = bedrockRuntime.AsIChatClient(bedrockConfig.ModelId);
+var chatAgent = BookChatAgentFactory.Create(bedrockChatClient, app.Services.GetRequiredService<ISemanticSearchService>());
+app.MapAGUIServer("/agui/chat", chatAgent).RequireAuthorization();
 
 if (app.Environment.IsDevelopment())
     app.UseSwaggerGen();

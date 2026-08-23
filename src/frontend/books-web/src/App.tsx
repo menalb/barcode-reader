@@ -8,6 +8,7 @@ import { useIsAdmin } from './auth/useIsAdmin'
 
 const AddBookPage = lazy(() => import('./features/add-book/AddBookPage').then((m) => ({ default: m.AddBookPage })))
 const BookPage = lazy(() => import('./features/book/BookPage').then((m) => ({ default: m.BookPage })))
+const ChatPage = lazy(() => import('./features/chat/ChatPage').then((m) => ({ default: m.ChatPage })))
 
 function CenteredMessage({ children }: { children: React.ReactNode }) {
   return <div className="flex min-h-screen items-center justify-center px-6 text-center">{children}</div>
@@ -15,11 +16,11 @@ function CenteredMessage({ children }: { children: React.ReactNode }) {
 
 function App() {
   const auth = useAuth()
+  // Set synchronously during render, not in an effect: useIsAdmin() below fires its /me
+  // request as soon as auth.isAuthenticated flips true, and effects run in hook-call order —
+  // an effect here would race that fetch and lose, sending the request with no token.
+  setAccessToken(auth.user?.access_token ?? null)
   const isAdmin = useIsAdmin()
-
-  useEffect(() => {
-    setAccessToken(auth.user?.access_token ?? null)
-  }, [auth.user])
 
   useEffect(() => {
     setUnauthorizedHandler(() => auth.signinRedirect())
@@ -61,6 +62,7 @@ function App() {
           element={isAdmin ? <Suspense fallback={null}><AddBookPage /></Suspense> : <Navigate to="/" replace />}
         />
         <Route path="/books/:id" element={<Suspense fallback={null}><BookPage /></Suspense>} />
+        <Route path="/chat" element={<Suspense fallback={null}><ChatPage /></Suspense>} />
       </Routes>
     </>
   )

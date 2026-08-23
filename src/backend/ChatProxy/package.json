@@ -1,0 +1,26 @@
+{
+  "name": "chat-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thin AG-UI protocol proxy: forwards the CopilotKit frontend's chat requests to BooksApi's /agui/chat endpoint. No LLM logic, no secrets — auth is a pass-through of the caller's Authorization header.",
+  "type": "commonjs",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@ag-ui/client": "0.0.57",
+    "@codegenie/serverless-express": "^4.17.1",
+    "@copilotkit/runtime": "^1.68.2",
+    "express": "^4.21.2",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

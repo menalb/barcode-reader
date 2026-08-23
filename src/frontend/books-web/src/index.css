@@ -10,23 +10,38 @@
 @import "@fontsource/ibm-plex-mono/500.css";
 
 @theme {
+  /* Fixed across both themes: --color-ink is contrast text for bright accent
+     surfaces (primary buttons, the active nav pill), not page foreground —
+     see --color-paper for the text color that flips with the theme. */
   --color-ink: #000000;
-  --color-surface: #161616;
-  --color-surface-raised: #232323;
-  --color-paper: #f2f2ef;
-  --color-muted: #9a9a9a;
   --color-primary: #fd7e14;
   --color-primary-dim: #c2660c;
   --color-sage: #7fa37a;
   --color-rust: #e5484d;
+
+  /* Theme-dependent tokens: dark values are the default, overridden below
+     for [data-theme="light"]. */
+  --color-canvas: #000000;
+  --color-surface: #161616;
+  --color-surface-raised: #232323;
+  --color-paper: #f2f2ef;
+  --color-muted: #9a9a9a;
 
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
+:root[data-theme="light"] {
+  --color-canvas: #f2f2ef;
+  --color-surface: #ffffff;
+  --color-surface-raised: #dcdcd7;
+  --color-paper: #17140f;
+  --color-muted: #6b6b67;
+}
+
 body {
-  background-color: var(--color-ink);
+  background-color: var(--color-canvas);
   color: var(--color-paper);
   font-family: var(--font-body);
 }

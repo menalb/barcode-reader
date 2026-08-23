@@ -23,7 +23,7 @@ interface BookFormFieldsProps {
 
 const labelClass = 'block font-mono text-xs uppercase tracking-widest text-muted'
 const inputClass =
-  'mt-1 w-full rounded-sm border border-surface-raised bg-ink px-3 py-2 text-sm text-paper placeholder:text-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary'
+  'mt-1 w-full rounded-sm border border-surface-raised bg-canvas px-3 py-2 text-sm text-paper placeholder:text-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary'
 
 export function BookFormFields({ value, onChange }: BookFormFieldsProps) {
   return (

@@ -146,8 +146,11 @@ Resources:
       ManagedLoginVersion: 2
 
   # Styles the Hosted UI to match the frontend's theme (src/frontend/books-web/src/index.css
-  # @theme block) — dark background, orange primary accent. No logo: the only image asset in
-  # the frontend is a leftover scaffolding favicon unrelated to the real theme.
+  # @theme block) — dark and light variants, orange primary accent. colorSchemeMode: DYNAMIC
+  # follows the visitor's browser/OS preference, same as the frontend's default before any
+  # explicit in-app toggle (Cognito is a separate domain, so it can't see that override). No
+  # logo: the only image asset in the frontend is a leftover scaffolding favicon unrelated to
+  # the real theme.
   BooksManagedLoginBranding:
     Type: AWS::Cognito::ManagedLoginBranding
     Properties:
@@ -158,7 +161,7 @@ Resources:
       Settings:
         categories:
           global:
-            colorSchemeMode: DARK
+            colorSchemeMode: DYNAMIC
           form:
             location:
               horizontal: CENTER
@@ -167,6 +170,8 @@ Resources:
           pageBackground:
             darkMode:
               color: "000000ff"
+            lightMode:
+              color: "f2f2efff"
             image:
               enabled: false
           form:
@@ -174,13 +179,30 @@ Resources:
             darkMode:
               backgroundColor: "161616ff"
               borderColor: "232323ff"
+            lightMode:
+              backgroundColor: "ffffffff"
+              borderColor: "dcdcd7ff"
           pageText:
             darkMode:
               headingColor: "f2f2efff"
               bodyColor: "f2f2efff"
               descriptionColor: "9a9a9aff"
+            lightMode:
+              headingColor: "17140fff"
+              bodyColor: "17140fff"
+              descriptionColor: "6b6b67ff"
           primaryButton:
             darkMode:
+              defaults:
+                backgroundColor: "fd7e14ff"
+                textColor: "000000ff"
+              hover:
+                backgroundColor: "c2660cff"
+                textColor: "000000ff"
+              active:
+                backgroundColor: "c2660cff"
+                textColor: "000000ff"
+            lightMode:
               defaults:
                 backgroundColor: "fd7e14ff"
                 textColor: "000000ff"
@@ -200,10 +222,23 @@ Resources:
                 backgroundColor: "232323ff"
                 borderColor: "c2660cff"
                 textColor: "c2660cff"
+            lightMode:
+              defaults:
+                backgroundColor: "ffffffff"
+                borderColor: "fd7e14ff"
+                textColor: "fd7e14ff"
+              hover:
+                backgroundColor: "dcdcd7ff"
+                borderColor: "c2660cff"
+                textColor: "c2660cff"
           alert:
             darkMode:
               error:
                 backgroundColor: "161616ff"
+                borderColor: "e5484dff"
+            lightMode:
+              error:
+                backgroundColor: "ffffffff"
                 borderColor: "e5484dff"
         componentClasses:
           buttons:
@@ -215,20 +250,36 @@ Resources:
                 backgroundColor: "161616ff"
                 borderColor: "232323ff"
               placeholderColor: "9a9a9aff"
+            lightMode:
+              defaults:
+                backgroundColor: "ffffffff"
+                borderColor: "dcdcd7ff"
+              placeholderColor: "6b6b67ff"
           inputLabel:
             darkMode:
               textColor: "f2f2efff"
+            lightMode:
+              textColor: "17140fff"
           inputDescription:
             darkMode:
               textColor: "9a9a9aff"
+            lightMode:
+              textColor: "6b6b67ff"
           link:
             darkMode:
               defaults:
                 textColor: "fd7e14ff"
               hover:
                 textColor: "c2660cff"
+            lightMode:
+              defaults:
+                textColor: "fd7e14ff"
+              hover:
+                textColor: "c2660cff"
           focusState:
             darkMode:
+              borderColor: "fd7e14ff"
+            lightMode:
               borderColor: "fd7e14ff"
 
 Outputs:

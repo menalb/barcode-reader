@@ -20,13 +20,13 @@ export function BarcodeScanner({ onDecoded }: BarcodeScannerProps) {
         )}
 
         {status === 'starting' && (
-          <div className="absolute inset-0 flex items-center justify-center bg-ink/80">
+          <div className="absolute inset-0 flex items-center justify-center bg-canvas/80">
             <p className="font-mono text-xs uppercase tracking-widest text-muted">Starting camera…</p>
           </div>
         )}
 
         {(status === 'denied' || status === 'error') && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-ink/95 px-6 text-center">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-canvas/95 px-6 text-center">
             <p className="text-sm text-paper">
               {status === 'denied' ? 'Camera access is off.' : "Couldn't start the camera."}
             </p>

@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { useAuth } from 'react-oidc-context'
 import { cognitoSignOutUrl } from '../auth/oidcConfig'
 import { useIsAdmin } from '../auth/useIsAdmin'
+import { ThemeToggle } from './ThemeToggle'
 
 const linkBase =
   'rounded-sm border px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary'
@@ -31,9 +32,12 @@ export function NavBar() {
           Add a book
         </NavLink>
       )}
-      <button onClick={signOut} className={`${linkBase} ${linkInactive} ml-auto`}>
-        Sign out
-      </button>
+      <div className="ml-auto flex items-center gap-2">
+        <ThemeToggle />
+        <button onClick={signOut} className={`${linkBase} ${linkInactive}`}>
+          Sign out
+        </button>
+      </div>
     </nav>
   )
 }
